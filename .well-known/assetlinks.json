@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.selvakumaran1986.pipsplayground",
+    "sha256_cert_fingerprints": ["26:8F:15:4B:97:D2:68:BE:89:4F:1A:CF:B2:2C:71:2C:7B:81:28:71:6C:48:A1:20:B1:95:35:66:61:3F:41:73"]
+  }
+}]
