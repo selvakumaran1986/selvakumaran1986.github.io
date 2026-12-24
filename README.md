@@ -1,2 +1,3 @@
-# selvakumaran1986.github.io
-Cheery Whale site root: Android app verification for Pip's Playground
+# Cheery Whale website
+
+Source files for cheerywhale.com, hosted on Cloudflare Pages.
