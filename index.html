@@ -188,20 +188,34 @@ footer :focus-visible{outline-color:var(--gold)}
   </form>
 </div></section>
 
-<footer><div class="in"><span>© 2026 Cheery Whale</span><a href="#apps">Our apps</a><a href="#build">Work with us</a><a href="mailto:hello@cheerywhale.com">hello@cheerywhale.com</a></div></footer>
+<footer><div class="in"><span>© 2026 Cheery Whale</span><a href="#apps">Our apps</a><a href="#build">Work with us</a><a href="mailto:hello@cheerywhale.com">hello@cheerywhale.com</a><a href="privacy.html">Privacy</a></div></footer>
 
 <script>
 {
   const $=i=>document.getElementById(i),f=$('f'),TO='hello@cheerywhale.com';
+  // Visitor counts: totals only, no names or IDs. See privacy.html. Open /?me=1 once to leave this browser out.
+  let day=null,skip=!/(^|\.)cheerywhale\.com$/.test(location.hostname)||navigator.globalPrivacyControl||navigator.doNotTrack==='1',kind='again';
+  const q=new URLSearchParams(location.search),now=new Date(),today=[now.getFullYear(),now.getMonth()+1,now.getDate()].join('-');
+  try{
+    if(q.has('me'))localStorage.setItem('cw.skip','1');
+    if(localStorage.getItem('cw.skip'))skip=true;
+    if(!skip){day=localStorage.getItem('cw.day');kind=!day?'new':day===today?'again':'back';localStorage.setItem('cw.day',today)}
+  }catch{}
+  let source='direct';
+  try{const from=q.get('from'),ref=document.referrer&&new URL(document.referrer).hostname.replace(/^www\./,'');source=/^[a-z0-9-]{1,30}$/.test(from||'')?from:ref&&!ref.endsWith('cheerywhale.com')?ref:'direct'}catch{}
+  const hit=k=>{if(!skip)fetch('/api/hit',{method:'POST',keepalive:true,body:JSON.stringify({app:'site',kind:k,source})}).catch(()=>{})};
+  hit(kind);
+  if(!skip){const b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.dataset.cfBeacon='{"token":"ea8be0ca7ceb4fe19cfd8a28c552fce3"}';document.head.append(b)}
   const text=()=>`Hi Cheery Whale,\n\nI'm looking for: ${$('kind').value}\n\n${$('idea').value.trim()}\n\nThanks,\n${$('who').value.trim()}`;
   f.addEventListener('submit',e=>{
     e.preventDefault();
     location.href=`mailto:${TO}?subject=${encodeURIComponent('Project idea: '+$('kind').value)}&body=${encodeURIComponent(text())}`;
+    hit('idea');
     $('msg').textContent=`If your email didn't open, copy the message and send it to ${TO}.`;
   });
   $('copy').addEventListener('click',async()=>{
     if(!f.reportValidity())return;
-    try{await navigator.clipboard.writeText(text());$('msg').textContent=`Copied. Paste it into an email to ${TO}.`}
+    try{await navigator.clipboard.writeText(text());hit('idea');$('msg').textContent=`Copied. Paste it into an email to ${TO}.`}
     catch{$('msg').textContent=`Copying didn't work here. Please write to ${TO}.`}
   });
 }
