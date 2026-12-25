@@ -1,0 +1,1 @@
+{"name": "Sleepy House", "short_name": "Sleepy House", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#2c3963", "theme_color": "#2c3963", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
